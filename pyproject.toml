@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deepfakelens-ai"
+version = "1.0.0"
+description = "Multimodal media-authenticity triage: audio-visual sync, blink pattern, lip-audio correlation, spectral artefacts and provenance fused into a transparent score with per-signal explainer and ablation (synthetic labelled clips)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+dependencies = ["Pillow>=10.0"]
+
+[project.scripts]
+deepfakelens = "deepfakelens.cli:main"
+
+[tool.setuptools]
+packages = ["deepfakelens"]
