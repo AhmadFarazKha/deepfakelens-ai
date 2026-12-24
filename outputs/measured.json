@@ -1,0 +1,442 @@
+{
+  "project": "DeepfakeLens AI",
+  "data": "SYNTHETIC seeded feature-level clips (no real video, person, or recording; landmark/audio/FFT extraction is upstream in a real deployment)",
+  "seed": 20261224,
+  "dataset": {
+    "validation_clips": 80,
+    "test_clips": 160,
+    "test_manipulated": 80,
+    "test_authentic": 80,
+    "kinds": [
+      "authentic_clean",
+      "authentic_noisy_room",
+      "authentic_rare_blinker",
+      "authentic_recompressed",
+      "fake_face_swap",
+      "fake_fully_synthetic",
+      "fake_hard_polished",
+      "fake_lipsync_dub"
+    ]
+  },
+  "weights": {
+    "av_sync": 0.55,
+    "lip_audio_correlation": 0.5,
+    "blink_pattern": 0.42,
+    "spectral_artefacts": 0.45,
+    "metadata_provenance": 0.12
+  },
+  "threshold_from_validation": 0.35,
+  "validation": {
+    "tp": 39,
+    "fp": 1,
+    "fn": 1,
+    "tn": 39,
+    "precision": 0.975,
+    "recall": 0.975,
+    "f1": 0.975,
+    "false_alarm_rate": 0.025,
+    "accuracy": 0.975,
+    "threshold": 0.35
+  },
+  "test": {
+    "tp": 74,
+    "fp": 3,
+    "fn": 6,
+    "tn": 77,
+    "precision": 0.961,
+    "recall": 0.925,
+    "f1": 0.9427,
+    "false_alarm_rate": 0.0375,
+    "accuracy": 0.9437,
+    "threshold": 0.35
+  },
+  "auc": 0.98,
+  "manipulated_caught": "74/80",
+  "authentic_cleared": "77/80",
+  "ablation": {
+    "only_av_sync": {
+      "tp": 48,
+      "fp": 3,
+      "fn": 32,
+      "tn": 77,
+      "precision": 0.9412,
+      "recall": 0.6,
+      "f1": 0.7328,
+      "false_alarm_rate": 0.0375,
+      "accuracy": 0.7812,
+      "threshold": 0.05
+    },
+    "only_lip_audio_correlation": {
+      "tp": 45,
+      "fp": 0,
+      "fn": 35,
+      "tn": 80,
+      "precision": 1.0,
+      "recall": 0.5625,
+      "f1": 0.72,
+      "false_alarm_rate": 0.0,
+      "accuracy": 0.7812,
+      "threshold": 0.05
+    },
+    "only_blink_pattern": {
+      "tp": 39,
+      "fp": 23,
+      "fn": 41,
+      "tn": 57,
+      "precision": 0.629,
+      "recall": 0.4875,
+      "f1": 0.5493,
+      "false_alarm_rate": 0.2875,
+      "accuracy": 0.6,
+      "threshold": 0.05
+    },
+    "only_spectral_artefacts": {
+      "tp": 58,
+      "fp": 22,
+      "fn": 22,
+      "tn": 58,
+      "precision": 0.725,
+      "recall": 0.725,
+      "f1": 0.725,
+      "false_alarm_rate": 0.275,
+      "accuracy": 0.725,
+      "threshold": 0.05
+    },
+    "only_metadata_provenance": {
+      "tp": 69,
+      "fp": 38,
+      "fn": 11,
+      "tn": 42,
+      "precision": 0.6449,
+      "recall": 0.8625,
+      "f1": 0.738,
+      "false_alarm_rate": 0.475,
+      "accuracy": 0.6937,
+      "threshold": 0.31
+    },
+    "fusion_without_av_sync": {
+      "tp": 56,
+      "fp": 19,
+      "fn": 24,
+      "tn": 61,
+      "precision": 0.7467,
+      "recall": 0.7,
+      "f1": 0.7226,
+      "false_alarm_rate": 0.2375,
+      "accuracy": 0.7312,
+      "threshold": 0.24
+    },
+    "fusion_without_lip_audio_correlation": {
+      "tp": 72,
+      "fp": 3,
+      "fn": 8,
+      "tn": 77,
+      "precision": 0.96,
+      "recall": 0.9,
+      "f1": 0.929,
+      "false_alarm_rate": 0.0375,
+      "accuracy": 0.9313,
+      "threshold": 0.35
+    },
+    "fusion_without_blink_pattern": {
+      "tp": 72,
+      "fp": 3,
+      "fn": 8,
+      "tn": 77,
+      "precision": 0.96,
+      "recall": 0.9,
+      "f1": 0.929,
+      "false_alarm_rate": 0.0375,
+      "accuracy": 0.9313,
+      "threshold": 0.34
+    },
+    "fusion_without_spectral_artefacts": {
+      "tp": 71,
+      "fp": 10,
+      "fn": 9,
+      "tn": 70,
+      "precision": 0.8765,
+      "recall": 0.8875,
+      "f1": 0.882,
+      "false_alarm_rate": 0.125,
+      "accuracy": 0.8812,
+      "threshold": 0.17
+    },
+    "fusion_without_metadata_provenance": {
+      "tp": 72,
+      "fp": 3,
+      "fn": 8,
+      "tn": 77,
+      "precision": 0.96,
+      "recall": 0.9,
+      "f1": 0.929,
+      "false_alarm_rate": 0.0375,
+      "accuracy": 0.9313,
+      "threshold": 0.35
+    },
+    "full_fusion": {
+      "tp": 74,
+      "fp": 3,
+      "fn": 6,
+      "tn": 77,
+      "precision": 0.961,
+      "recall": 0.925,
+      "f1": 0.9427,
+      "false_alarm_rate": 0.0375,
+      "accuracy": 0.9437,
+      "threshold": 0.35,
+      "auc": 0.98
+    }
+  },
+  "per_kind": {
+    "authentic_clean": {
+      "n": 34,
+      "label": 0,
+      "correct": 34,
+      "rate": 1.0
+    },
+    "authentic_noisy_room": {
+      "n": 14,
+      "label": 0,
+      "correct": 14,
+      "rate": 1.0
+    },
+    "authentic_rare_blinker": {
+      "n": 10,
+      "label": 0,
+      "correct": 9,
+      "rate": 0.9
+    },
+    "authentic_recompressed": {
+      "n": 22,
+      "label": 0,
+      "correct": 20,
+      "rate": 0.9091
+    },
+    "fake_face_swap": {
+      "n": 24,
+      "label": 1,
+      "correct": 24,
+      "rate": 1.0
+    },
+    "fake_fully_synthetic": {
+      "n": 16,
+      "label": 1,
+      "correct": 16,
+      "rate": 1.0
+    },
+    "fake_hard_polished": {
+      "n": 18,
+      "label": 1,
+      "correct": 12,
+      "rate": 0.6667
+    },
+    "fake_lipsync_dub": {
+      "n": 22,
+      "label": 1,
+      "correct": 22,
+      "rate": 1.0
+    }
+  },
+  "roc_sweep": [
+    {
+      "threshold": 0.0,
+      "tpr": 1.0,
+      "fpr": 1.0
+    },
+    {
+      "threshold": 0.05,
+      "tpr": 1.0,
+      "fpr": 0.6625
+    },
+    {
+      "threshold": 0.1,
+      "tpr": 1.0,
+      "fpr": 0.45
+    },
+    {
+      "threshold": 0.15,
+      "tpr": 1.0,
+      "fpr": 0.3875
+    },
+    {
+      "threshold": 0.2,
+      "tpr": 0.9875,
+      "fpr": 0.35
+    },
+    {
+      "threshold": 0.25,
+      "tpr": 0.95,
+      "fpr": 0.2125
+    },
+    {
+      "threshold": 0.3,
+      "tpr": 0.95,
+      "fpr": 0.1125
+    },
+    {
+      "threshold": 0.35,
+      "tpr": 0.925,
+      "fpr": 0.0375
+    },
+    {
+      "threshold": 0.4,
+      "tpr": 0.8875,
+      "fpr": 0.025
+    },
+    {
+      "threshold": 0.45,
+      "tpr": 0.85,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.5,
+      "tpr": 0.8,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.55,
+      "tpr": 0.6375,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.6,
+      "tpr": 0.45,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "tpr": 0.25,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "tpr": 0.1125,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "tpr": 0.1,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "tpr": 0.075,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "tpr": 0.0625,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "tpr": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "tpr": 0.0,
+      "fpr": 0.0
+    },
+    {
+      "threshold": 1.0,
+      "tpr": 0.0,
+      "fpr": 0.0
+    }
+  ],
+  "missed_manipulated": [
+    {
+      "clip_id": "TEST-fake_hard_polished-008",
+      "kind": "fake_hard_polished",
+      "score": 0.1794
+    },
+    {
+      "clip_id": "TEST-fake_hard_polished-006",
+      "kind": "fake_hard_polished",
+      "score": 0.3086
+    },
+    {
+      "clip_id": "TEST-fake_hard_polished-013",
+      "kind": "fake_hard_polished",
+      "score": 0.2124
+    },
+    {
+      "clip_id": "TEST-fake_hard_polished-005",
+      "kind": "fake_hard_polished",
+      "score": 0.2047
+    },
+    {
+      "clip_id": "TEST-fake_hard_polished-016",
+      "kind": "fake_hard_polished",
+      "score": 0.2309
+    },
+    {
+      "clip_id": "TEST-fake_hard_polished-017",
+      "kind": "fake_hard_polished",
+      "score": 0.3159
+    }
+  ],
+  "false_alarms": [
+    {
+      "clip_id": "TEST-authentic_recompressed-005",
+      "kind": "authentic_recompressed",
+      "score": 0.4158
+    },
+    {
+      "clip_id": "TEST-authentic_recompressed-018",
+      "kind": "authentic_recompressed",
+      "score": 0.4301
+    },
+    {
+      "clip_id": "TEST-authentic_rare_blinker-001",
+      "kind": "authentic_rare_blinker",
+      "score": 0.3563
+    }
+  ],
+  "latency_ms_per_clip": 3.64,
+  "sample_verdicts": [
+    {
+      "clip_id": "TEST-fake_fully_synthetic-002",
+      "kind": "fake_fully_synthetic",
+      "score": 0.8905,
+      "verdict": "MANIPULATED",
+      "summary": "MANIPULATED (score 0.89 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +280 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "clip_id": "TEST-fake_fully_synthetic-009",
+      "kind": "fake_fully_synthetic",
+      "score": 0.8759,
+      "verdict": "MANIPULATED",
+      "summary": "MANIPULATED (score 0.88 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +320 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "clip_id": "TEST-fake_fully_synthetic-015",
+      "kind": "fake_fully_synthetic",
+      "score": 0.872,
+      "verdict": "MANIPULATED",
+      "summary": "MANIPULATED (score 0.87 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +320 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "clip_id": "TEST-authentic_noisy_room-006",
+      "kind": "authentic_noisy_room",
+      "score": 0.0,
+      "verdict": "AUTHENTIC",
+      "summary": "AUTHENTIC (score 0.00 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +40 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "clip_id": "TEST-authentic_clean-022",
+      "kind": "authentic_clean",
+      "score": 0.0,
+      "verdict": "AUTHENTIC",
+      "summary": "AUTHENTIC (score 0.00 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +0 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "clip_id": "TEST-authentic_clean-012",
+      "kind": "authentic_clean",
+      "score": 0.0,
+      "verdict": "AUTHENTIC",
+      "summary": "AUTHENTIC (score 0.00 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best -40 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    }
+  ]
+}
