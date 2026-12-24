@@ -1,0 +1,47 @@
+{
+  "clip_id": "TEST-fake_lipsync_dub-011",
+  "kind": "fake_lipsync_dub",
+  "score": 0.5694,
+  "threshold": 0.35,
+  "verdict": "MANIPULATED",
+  "confidence_band": "medium",
+  "summary": "MANIPULATED (score 0.57 vs threshold 0.35); strongest evidence: av_sync \u2014 audio envelope aligns best +240 ms vs lip motion (authentic speech: within about +/-45 ms)",
+  "contributions_ranked": [
+    {
+      "signal": "av_sync",
+      "suspicion": 1.0,
+      "weight": 0.55,
+      "contribution": 0.5263,
+      "explanation": "audio envelope aligns best +240 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "signal": "lip_audio_correlation",
+      "suspicion": 0.0863,
+      "weight": 0.5,
+      "contribution": 0.0194,
+      "explanation": "lip-motion/audio-energy correlation 0.71 at best alignment (authentic speech typically 0.80+)"
+    },
+    {
+      "signal": "blink_pattern",
+      "suspicion": 0.0,
+      "weight": 0.42,
+      "contribution": 0.0,
+      "explanation": "22 blinks/min, interval variability CV 0.36, eye-aspect std 0.042 (authentic: 8-35/min, irregular, lively)"
+    },
+    {
+      "signal": "spectral_artefacts",
+      "suspicion": 0.0,
+      "weight": 0.45,
+      "contribution": 0.0,
+      "explanation": "high-frequency energy 0.19, spectral flatness 0.21, blend-boundary noise 0.07"
+    },
+    {
+      "signal": "metadata_provenance",
+      "suspicion": 0.0,
+      "weight": 0.12,
+      "contribution": 0.0,
+      "explanation": "provenance manifest present, metadata consistent"
+    }
+  ],
+  "note": "Triage score for human review; synthetic-data evaluation, not proof about any real person or clip."
+}

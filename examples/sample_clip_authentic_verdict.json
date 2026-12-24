@@ -1,0 +1,47 @@
+{
+  "clip_id": "TEST-authentic_clean-018",
+  "kind": "authentic_clean",
+  "score": 0.054,
+  "threshold": 0.35,
+  "verdict": "AUTHENTIC",
+  "confidence_band": "high",
+  "summary": "AUTHENTIC (score 0.05 vs threshold 0.35); strongest evidence: metadata_provenance \u2014 no provenance manifest; container metadata stripped",
+  "contributions_ranked": [
+    {
+      "signal": "metadata_provenance",
+      "suspicion": 0.45,
+      "weight": 0.12,
+      "contribution": 0.054,
+      "explanation": "no provenance manifest; container metadata stripped"
+    },
+    {
+      "signal": "av_sync",
+      "suspicion": 0.0,
+      "weight": 0.55,
+      "contribution": 0.0,
+      "explanation": "audio envelope aligns best +0 ms vs lip motion (authentic speech: within about +/-45 ms)"
+    },
+    {
+      "signal": "lip_audio_correlation",
+      "suspicion": 0.0,
+      "weight": 0.5,
+      "contribution": 0.0,
+      "explanation": "lip-motion/audio-energy correlation 0.98 at best alignment (authentic speech typically 0.80+)"
+    },
+    {
+      "signal": "blink_pattern",
+      "suspicion": 0.0,
+      "weight": 0.42,
+      "contribution": 0.0,
+      "explanation": "18 blinks/min, interval variability CV 0.19, eye-aspect std 0.040 (authentic: 8-35/min, irregular, lively)"
+    },
+    {
+      "signal": "spectral_artefacts",
+      "suspicion": 0.0,
+      "weight": 0.45,
+      "contribution": 0.0,
+      "explanation": "high-frequency energy 0.16, spectral flatness 0.23, blend-boundary noise 0.10"
+    }
+  ],
+  "note": "Triage score for human review; synthetic-data evaluation, not proof about any real person or clip."
+}
